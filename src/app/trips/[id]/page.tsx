@@ -8,7 +8,9 @@ import { trips } from "@/db/schema";
 import { computeBudget } from "@/lib/budget/engine";
 import { getSubscriptionTier } from "@/lib/auth/usage";
 import { SavedItinerary } from "@/components/onboarding/saved-itinerary";
-import { Button } from "@/components/ui/button";
+import { LogoMark } from "@/components/layout/logo";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { Itinerary } from "@/lib/trip/schema";
 
 export const metadata: Metadata = {
@@ -21,6 +23,7 @@ export default async function TripDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) notFound();
   const supabase = await createClient();
   const {
     data: { user },
@@ -47,11 +50,14 @@ export default async function TripDetailPage({
 
   if (!plan?.itinerary || plan.status !== "completed") {
     return (
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-        <h1 className="text-2xl font-semibold">{trip.destination}</h1>
-        <p className="mt-2 text-muted-foreground">
-          This itinerary isn&apos;t ready yet.
+      <main className="page-frame">
+        <h1 className="page-title wrap-break-word">{trip.destination}</h1>
+        <p className="page-lead">
+          {plan?.status === "failed" ? "This itinerary couldn’t be generated." : "This itinerary isn’t ready yet."}
         </p>
+        <Link href="/trips" className={cn(buttonVariants({ variant: "outline" }), "mt-6 h-11 rounded-sm")}>
+          Back to my trips
+        </Link>
       </main>
     );
   }
@@ -76,14 +82,12 @@ export default async function TripDetailPage({
       : null;
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <span className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-forest to-forest-dark font-heading text-xl font-semibold text-cream sm:inline-flex">
-            {trip.destination.charAt(0).toUpperCase()}
-          </span>
-          <div>
-            <h1 className="text-3xl font-semibold tracking-tight">
+    <main className="page-frame">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b pb-5">
+        <div className="flex min-w-0 items-center gap-4">
+          <LogoMark className="hidden size-11 sm:block" />
+          <div className="min-w-0">
+            <h1 className="page-title wrap-break-word">
               {trip.destination}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -92,11 +96,9 @@ export default async function TripDetailPage({
             </p>
           </div>
         </div>
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href="/trips">Back to my trips</Link>}
-        />
+        <Link href="/trips" className={cn(buttonVariants({ variant: "outline" }), "h-11 rounded-sm")}>
+          Back to my trips
+        </Link>
       </div>
       <SavedItinerary
         tripId={trip.id}
@@ -109,6 +111,7 @@ export default async function TripDetailPage({
           startDate: trip.startDate,
           endDate: trip.endDate,
           partySize: trip.partySize,
+          currency: trip.budgetType === "fixed" ? trip.currency : "USD",
         }}
       />
     </main>

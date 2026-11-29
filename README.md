@@ -1,22 +1,26 @@
 # 🧭 PocketTripAI
 
-> Tell it where you want to go and what you can spend. Get a complete, itemized, day-by-day itinerary that fits your budget.
+> Pick a destination, dates, and a budget. Get a day-by-day itinerary with itemized activity costs and a trip estimate.
 
-PocketTripAI is an AI travel planner built with **Next.js 16**, **Drizzle + Postgres**, and **Supabase Auth**. You choose the destination, dates, travel style and budget. An LLM drafts the itinerary, and a budget engine checks it against your ceiling. If it is over budget, the plan is revised automatically.
+PocketTripAI is an AI travel planner built with **Next.js 16**, **Drizzle + Postgres**, and **Supabase Auth**. An LLM drafts an itinerary from your preferences, and the budget engine checks fixed-budget plans against your spending limit. You can edit, save, and export your trips.
 
-**🌐 Live demo: [pockettripai.vercel.app](https://pockettripai.vercel.app/)**
+**Live app** · [pockettripai.vercel.app](https://pockettripai.vercel.app/)
 
-![PocketTripAI landing page](docs/screenshots/landing.webp)
+![PocketTripAI’s Postcard homepage with an illustration of Lisbon](docs/screenshots/landing.webp)
 
-| Itinerary | Budget dashboard |
+## Guest demo
+
+Select **Try the demo** on the Postcard homepage or sign-in page. On a local build, you can also open [localhost:3000/demo](http://localhost:3000/demo). Choose **Lisbon**, a five-day solo budget trip, or **Tokyo**, a four-day trip for three. Each shows the day-by-day itinerary, individual activity prices, daily activity totals, and budget dashboard.
+
+The samples are read-only and bundled with the app. Browsing them needs no account and makes no AI calls. To generate, edit, or save your own trip, select **Plan my own trip** and sign in.
+
+![Read-only trip picker with Lisbon and Tokyo postcards](docs/screenshots/demo.webp)
+
+| Lisbon itinerary | Tokyo budget dashboard |
 | --- | --- |
-| ![Day-by-day itinerary](docs/screenshots/itinerary.webp) | ![Budget dashboard](docs/screenshots/budget.webp) |
+| ![Day-by-day Lisbon activities and costs](docs/screenshots/itinerary.webp) | ![Tokyo estimates, daily activity spend, and spending categories](docs/screenshots/budget.webp) |
 
-The same itinerary in dark mode:
-
-![Saved trip in dark mode](docs/screenshots/trip-dark.webp)
-
-*Screenshots show a real itinerary generated for a sample 5-day Lisbon trip on the local dev setup. To regenerate them, see [Screenshots](#-screenshots).*
+*Screenshots are from the local Postcard build. See [Screenshots](#-screenshots) to regenerate them.*
 
 ---
 
@@ -32,7 +36,7 @@ The same itinerary in dark mode:
 - 📤 **Export** — Markdown for everyone, PDF (print-to-PDF) for Pro
 - 💳 **Freemium** — 2 free AI plans per month, Pro unlimited (payments deferred, dev upgrade path included)
 - 🔌 **Provider-agnostic AI** — Gemini, Groq (auto-selects an available model) or local Ollama
-- 🌙 **Dark mode** — system-aware, forest/sage palette with serif headings
+- 🧭 **Postcard theme** — cream, forest green, serif headings, and a location-pin mark, with system-aware light and dark modes
 
 ---
 
@@ -55,9 +59,9 @@ The same itinerary in dark mode:
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 20.9+
 - Docker (for the local Postgres)
-- An API key for one AI provider: [Groq](https://console.groq.com) (free), [Gemini](https://aistudio.google.com), or a local [Ollama](https://ollama.com)
+- For generating your own trips, an API key for [Groq](https://console.groq.com) or [Gemini](https://aistudio.google.com), or a local [Ollama](https://ollama.com) instance
 
 ### 1. Install
 
@@ -75,14 +79,12 @@ docker compose up -d     # Postgres on :5442
 
 ### 3. Environment variables
 
-```bash
-cp .env.example .env.local
-```
-
-Fill in `.env.local` (see `.env.example` for all options):
+Create `.env.local` in the project root:
 
 ```env
 DATABASE_URL="postgresql://pockettrip:pockettrip@localhost:5442/pockettripai"
+NEXT_PUBLIC_SUPABASE_URL=your_project_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
 
 # AI — pick one provider: gemini | groq | ollama
 AI_PROVIDER=groq
@@ -94,7 +96,7 @@ NEXT_PUBLIC_DEV_LOGIN=1
 UPGRADE_BYPASS=true
 ```
 
-`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are only needed for real Supabase auth (see below).
+The app’s request proxy reads the Supabase URL and publishable key. The dev-login flags let you use a local test account without going through the Supabase sign-in screen.
 
 ### 4. Migrate and run
 
@@ -105,7 +107,7 @@ npm run dev
 
 The explicit `DATABASE_URL=` prefix keeps the migration pointed at the local Docker database even if your `.env` holds a production URL (drizzle-kit reads `.env`).
 
-Open [http://localhost:3000](http://localhost:3000), go to **Sign in**, and press **Dev login (local only)**. Then head to **Plan a trip**.
+Open [http://localhost:3000](http://localhost:3000) and select **Try the demo** to browse the sample trips. To generate a trip locally, go to **Sign in**, select **Dev login (local only)**, then open **Plan a trip**.
 
 Check the AI provider with `GET /api/ai/test` (needs a signed-in session; in production it returns 404 unless `AI_TEST_ENABLED=true`).
 
@@ -113,7 +115,7 @@ Check the AI provider with `GET /api/ai/test` (needs a signed-in session; in pro
 
 ## 🔐 Authentication
 
-**Local development** — with `DEV_LOGIN=1` the login page shows a *Dev login* button. It sets a cookie that the proxy and server client treat as a signed-in user (`src/lib/auth/dev-login.ts`). This is only active when `NODE_ENV === "development"`, so it can never run in a production build.
+**Local development** — set `DEV_LOGIN=1` and `NEXT_PUBLIC_DEV_LOGIN=1` to enable the *Dev login* button. It sets a cookie that the proxy and server client treat as a signed-in user (`src/lib/auth/dev-login.ts`). Dev login is available in development only.
 
 **Real auth** — create a [Supabase](https://supabase.com) project, add its URL and publishable key to `.env.local`, set `DATABASE_URL` to its Postgres connection string, run `npm run db:migrate`, and remove the `DEV_LOGIN` flags. To use Google sign-in, enable the provider in Supabase and add `http://localhost:3000/auth/callback` as a redirect URL.
 
@@ -157,12 +159,14 @@ Generation runs for up to 5 minutes (`maxDuration = 300`), which Vercel's Hobby 
 src/
 ├── app/
 │   ├── api/            # trips, plans, upgrade, budget estimate, ai/test, dev-login
+│   ├── demo/           # Public sample trip picker and read-only itineraries
 │   ├── plan/           # Trip intake + generation
 │   ├── trips/          # History list and saved trip detail
 │   ├── pricing/  login/  signup/  auth/callback/
 │   └── page.tsx        # Marketing landing
 ├── components/
 │   ├── landing/  onboarding/  auth/  layout/  pricing/  ui/
+├── data/demo-trips/    # Bundled Lisbon and Tokyo samples
 ├── db/                 # Drizzle schema + client
 ├── lib/
 │   ├── ai/             # Provider adapter (Gemini / Groq / Ollama)
@@ -192,19 +196,17 @@ npm run db:studio    # Drizzle Studio
 
 ## 📸 Screenshots
 
-With the dev server running on port 3100 and the local env above:
+Run the dev server on port 3000, then run these commands in a second terminal:
 
 ```bash
-npm run dev -- -p 3100
 npm i --no-save playwright && npx playwright install chromium
-node docs/screenshots/capture.mjs                 # generates a fresh trip via the AI provider
-TRIP_ID=<uuid> node docs/screenshots/capture.mjs  # or reuse an existing trip
-node docs/screenshots/optimize.mjs                # PNG -> small WebP for the README
+node docs/screenshots/capture.mjs
+node docs/screenshots/optimize.mjs
 ```
 
-Full-size captures go to `docs/screenshots/raw/` (gitignored). Only the four optimized WebP files the README uses are committed, about 190 KB in total, so the GitHub page loads quickly.
+Set `BASE_URL` for a different dev-server port. The capture script uses public pages and bundled sample trips, so it runs without signing in or generating trips.
 
-The script signs in as `demo@example.com`, switches that user to Pro for the run (so exports show) and back to Free afterwards. It writes desktop and mobile shots of the landing, pricing, login, plan, trip, budget, itinerary and trips screens, plus dark mode.
+Desktop and mobile PNGs go to the gitignored `docs/screenshots/raw/` directory. The optimizer converts the four desktop captures used above to WebP, with a maximum width of 1,600 px.
 
 ---
 

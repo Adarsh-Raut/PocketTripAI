@@ -7,6 +7,7 @@ export interface ExportMeta {
   startDate?: string;
   endDate?: string;
   partySize: number;
+  currency?: string;
 }
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
@@ -28,7 +29,7 @@ export function itineraryToMarkdown(
   budget: ComputeBudgetResult,
   meta: ExportMeta
 ): string {
-  const currency = budget.ok ? budget.currency : "USD";
+  const currency = budget.ok ? budget.currency : meta.currency ?? "USD";
   const lines: string[] = [];
 
   lines.push(`# ${itinerary.destination} — Trip Itinerary`);
@@ -59,13 +60,14 @@ export function itineraryToMarkdown(
     }
     lines.push("");
   }
-  lines.push(`- **Estimated total:** ${money(budget.ok ? budget.total : itineraryTotalCost(itinerary), currency)}` +
-    (budget.ok && budget.buffer ? ` (incl. ${money(budget.buffer, currency)} buffer)` : ""));
   if (budget.ok) {
+    lines.push(`- **Group cost model estimate:** ${money(budget.total, currency)}` +
+      (budget.buffer ? ` (incl. ${money(budget.buffer, currency)} buffer)` : ""));
     lines.push(`- **Per person:** ${money(budget.perPersonTotal, currency)} · **Per person/day:** ${money(budget.perPersonPerDay, currency)}`);
   }
+  lines.push(`- **Itemized activities per person:** ${money(itineraryTotalCost(itinerary), currency)}`);
   if (itinerary.totalBudget != null) {
-    lines.push(`- **Plan total budget:** ${money(itinerary.totalBudget, currency)}`);
+    lines.push(`- **Itinerary estimate per person:** ${money(itinerary.totalBudget, currency)}`);
   }
   lines.push("");
 

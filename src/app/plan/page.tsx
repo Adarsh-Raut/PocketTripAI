@@ -17,16 +17,16 @@ export default async function PlanPage() {
   const isPro = user ? (await getSubscriptionTier(user.id)) === "pro" : false;
 
   return (
-    <main className="flex flex-1 flex-col px-6 py-12">
-      <div className="mx-auto mb-10 max-w-2xl text-center">
-        <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+    <main className="page-frame">
+      <header className="mx-auto mb-7 max-w-2xl">
+        <h1 className="page-title">
           Let&apos;s plan your trip
         </h1>
-        <p className="mt-3 text-muted-foreground">
+        <p className="page-lead">
           A few quick questions — then our AI builds a day-by-day plan that fits
           your budget.
         </p>
-      </div>
+      </header>
       <TripForm isPro={isPro} />
     </main>
   );

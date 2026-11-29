@@ -7,16 +7,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
 import {
   AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
   BadgeCheck,
   Compass,
   Loader2,
-  MapPin,
   Sparkles,
   Wallet,
 } from "lucide-react";
 
+import { LogoMark } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
@@ -51,7 +49,7 @@ const steps = [
   {
     title: "Where & when",
     subtitle: "Where are you heading, and for how long?",
-    icon: MapPin,
+    icon: LogoMark,
   },
   {
     title: "Budget",
@@ -72,10 +70,6 @@ const steps = [
 
 function toFieldErrors(error?: { message?: string }) {
   return error ? [error] : undefined;
-}
-
-function currencyOf(budget: ComputeBudgetResult): string {
-  return budget.ok ? budget.currency : "USD";
 }
 
 function stageMessage(stage: string): string {
@@ -261,7 +255,7 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
 
   if (generating) {
     return (
-      <div className="mx-auto flex w-full max-w-xl flex-col items-center rounded-3xl border bg-card p-12 text-center shadow-sm">
+      <div className="mx-auto flex w-full max-w-xl flex-col items-center rounded-md border bg-card p-6 text-center sm:p-10">
         <div className="relative">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -298,22 +292,24 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
   }
 
   if (result) {
+    const fallbackCurrency = getValues("budgetType") === "fixed" ? getValues("currency") : "USD";
+    const currency = result.budget.ok ? result.budget.currency : fallbackCurrency;
     return (
       <div className="flex flex-col gap-6">
         {result.budgetFit && result.budgetFit.enforced && (
           result.budgetFit.fits ? (
-            <div className="mx-auto flex w-full max-w-xl items-center justify-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3">
+            <div className="mx-auto flex w-full max-w-xl items-center justify-center gap-2 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-5 py-3">
               <BadgeCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
               <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
-                Fits your {currencyOf(result.budget)} budget
+                Fits your {currency} budget
               </p>
             </div>
           ) : (
-            <div className="mx-auto flex w-full max-w-xl items-center justify-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-5 py-3">
+            <div className="mx-auto flex w-full max-w-xl items-center justify-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-5 py-3">
               <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-300" />
               <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
                 This plan runs ~{Math.round(result.budgetFit.overage)}{" "}
-                {currencyOf(result.budget)} over your budget — slightly above
+                {currency} over your budget — slightly above
                 your target.
               </p>
             </div>
@@ -322,6 +318,7 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
         <ItineraryView
           itinerary={editedItinerary ?? result.itinerary}
           budget={result.budget}
+          fallbackCurrency={fallbackCurrency}
           editable
           onEdit={setEditedItinerary}
           hardBudgetPerPerson={result.hardBudgetPerPerson}
@@ -335,6 +332,7 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
             startDate: getValues("startDate"),
             endDate: getValues("endDate"),
             partySize: getValues("partySize"),
+            currency,
           }}
         />
         <div className="mx-auto flex flex-col items-center gap-2 print:hidden">
@@ -359,7 +357,7 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
 
   if (error) {
     return (
-      <div className="mx-auto flex w-full max-w-xl flex-col items-center rounded-3xl border bg-card p-10 text-center shadow-sm">
+      <div className="mx-auto flex w-full max-w-xl flex-col items-center rounded-md border bg-card p-6 text-center sm:p-10">
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10">
           <Sparkles className="h-7 w-7 text-destructive" />
         </div>
@@ -390,16 +388,16 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
 
   return (
     <div className="mx-auto w-full max-w-2xl">
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between gap-4">
         <p className="text-sm text-muted-foreground">
           Step {step + 1} of {steps.length}
         </p>
-        <Progress value={((step + 1) / steps.length) * 100} className="h-2 w-48" />
+        <Progress value={((step + 1) / steps.length) * 100} className="h-2 w-2/5 max-w-48" />
       </div>
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="rounded-3xl border bg-card p-8 shadow-sm sm:p-10"
+        className="rounded-md border bg-card p-4 sm:p-8"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -413,12 +411,14 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
               {(() => {
                 const Icon = steps[step].icon;
                 return (
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
-                    <Icon className="h-5 w-5 text-primary" />
-                  </div>
+                  step === 0 ? <Icon className="size-11" /> : (
+                    <div className="flex size-11 items-center justify-center rounded-md bg-secondary">
+                      <Icon className="size-5 text-primary" />
+                    </div>
+                  )
                 );
               })()}
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight">
+              <h2 className="mt-4 text-2xl font-normal tracking-tight">
                 {steps[step].title}
               </h2>
               <p className="mt-1 text-muted-foreground">
@@ -471,7 +471,7 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
                     {travelStyles.map((style) => (
                       <label
                         key={style}
-                        className={`flex cursor-pointer flex-col rounded-xl border p-4 transition-colors ${
+                        className={`flex cursor-pointer flex-col rounded-md border p-4 transition-colors ${
                           watchTravelStyle === style
                             ? "border-primary bg-primary/5"
                             : "hover:bg-muted/50"
@@ -501,7 +501,7 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
                     {budgetTypes.map((type) => (
                       <label
                         key={type}
-                        className={`flex cursor-pointer items-center justify-between rounded-xl border p-4 transition-colors ${
+                        className={`flex cursor-pointer items-center justify-between rounded-md border p-4 transition-colors ${
                           watchBudgetType === type
                             ? "border-primary bg-primary/5"
                             : "hover:bg-muted/50"
@@ -524,8 +524,8 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
                 </FieldSet>
 
                 {watchBudgetType === "fixed" && (
-                  <div className="flex gap-3">
-                    <Field className="flex-1">
+                  <div className="grid grid-cols-[minmax(0,1fr)_6rem] gap-3 sm:grid-cols-[minmax(0,1fr)_10rem]">
+                    <Field>
                       <FieldLabel htmlFor="budgetAmount">
                         Total budget
                       </FieldLabel>
@@ -540,11 +540,11 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
                       />
                       <FieldError errors={toFieldErrors(form.formState.errors.budgetAmount)} />
                     </Field>
-                    <Field className="w-40">
+                    <Field>
                       <FieldLabel htmlFor="currency">Currency</FieldLabel>
                       <select
                         id="currency"
-                        className="h-10 rounded-md border bg-background px-3 text-sm"
+                        className="h-11 rounded-md border border-input bg-background px-2 text-base"
                         {...register("currency")}
                       >
                         {currencies.map((c) => (
@@ -608,7 +608,7 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
                     {paces.map((pace) => (
                       <label
                         key={pace}
-                        className={`flex cursor-pointer flex-col rounded-xl border p-4 transition-colors ${
+                        className={`flex cursor-pointer flex-col rounded-md border p-4 transition-colors ${
                           watchPace === pace
                             ? "border-primary bg-primary/5"
                             : "hover:bg-muted/50"
@@ -646,7 +646,7 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
                     return (
                       <label
                         key={interest}
-                        className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors ${
+                        className={`flex cursor-pointer items-center gap-3 rounded-md border p-4 transition-colors ${
                           checked
                             ? "border-primary bg-primary/5"
                             : "hover:bg-muted/50"
@@ -676,32 +676,29 @@ export function TripForm({ isPro = false }: { isPro?: boolean }) {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-10 flex items-center justify-between">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <Button
             type="button"
             variant="ghost"
             onClick={handleBack}
             disabled={step === 0}
-            className="gap-2 rounded-full"
+            className="h-11 gap-2 rounded-sm"
           >
-            <ArrowLeft className="h-4 w-4" />
             Back
           </Button>
 
           {isLastStep ? (
-            <Button type="submit" className="gap-2 rounded-full">
+            <Button type="submit" className="h-11 gap-2 rounded-sm">
               Generate my plan
-              <Sparkles className="h-4 w-4" />
             </Button>
           ) : (
             <Button
               type="button"
               onClick={handleNext}
-              className="gap-2 rounded-full"
+              className="h-11 gap-2 rounded-sm"
             >
               Continue
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+              </Button>
           )}
         </div>
       </form>

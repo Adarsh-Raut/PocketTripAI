@@ -27,10 +27,6 @@ export const metadata: Metadata = {
     "Plan complete, itemized trips that fit your budget. AI-powered day-by-day itineraries for any destination.",
   authors: [{ name: "Adarsh Raut", url: "https://adarshraut.vercel.app" }],
   creator: "Adarsh Raut",
-  icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

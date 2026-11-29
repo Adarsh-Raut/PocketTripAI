@@ -1,0 +1,155 @@
+{
+  "budgetAmount": 500,
+  "currency": "EUR",
+  "itinerary": {
+    "days": 5,
+    "notes": [
+      "Bring comfortable shoes for the hills and cobblestone streets.",
+      "Allow extra time for the return train from Sintra.",
+      "Food, lodging, and admission figures are illustrative estimates."
+    ],
+    "summary": "Five relaxed days through Baixa, Belém, and Alfama, with a day trip to Sintra. The itinerary combines inexpensive meals and neighborhood walks with a few paid sights.",
+    "daysPlan": [
+      {
+        "date": "2027-05-14",
+        "meals": [
+          "Breakfast at airport café",
+          "Lunch at Mercado da Ribeira (try a bifana)",
+          "Dinner at Tasquinha da Esquina (traditional Portuguese dishes)"
+        ],
+        "lodging": "Budget hostel near Baixa",
+        "summary": "Arrive, settle into your hostel and get acquainted with the Baixa district.",
+        "dayNumber": 1,
+        "activities": [
+          {
+            "cost": 0,
+            "time": "09:30",
+            "title": "Free Baixa Walking Tour",
+            "category": "free",
+            "description": "Guided stroll through Lisbon’s downtown squares, arches and historic shops (tip optional)."
+          },
+          {
+            "cost": 5,
+            "time": "14:00",
+            "title": "Elevador de Santa Justa",
+            "category": "attraction",
+            "description": "Ride the iconic iron lift for panoramic city views."
+          }
+        ]
+      },
+      {
+        "date": "2027-05-15",
+        "meals": [
+          "Breakfast at hostel café",
+          "Lunch at Pastéis de Belém (pastel de nata)",
+          "Dinner at Casa de Linhares (affordable seafood)"
+        ],
+        "lodging": "Budget hostel near Baixa",
+        "summary": "Explore the Belém waterfront and its UNESCO‑listed monuments.",
+        "dayNumber": 2,
+        "activities": [
+          {
+            "cost": 10,
+            "time": "10:00",
+            "title": "Jerónimos Monastery",
+            "category": "attraction",
+            "description": "Visit the grand Manueline monastery and its cloisters."
+          },
+          {
+            "cost": 0,
+            "time": "16:00",
+            "title": "Belém Riverside Walk",
+            "category": "free",
+            "description": "Stroll past the Belém Tower and the Discoveries Monument (view from outside)."
+          }
+        ]
+      },
+      {
+        "date": "2027-05-16",
+        "meals": [
+          "Breakfast at hostel",
+          "Lunch at a local tasca in Alfama (try grilled sardines)",
+          "Dinner at a modest fado house (light snack)"
+        ],
+        "lodging": "Budget hostel near Baixa",
+        "summary": "Dive into Alfama’s narrow lanes and historic castle.",
+        "dayNumber": 3,
+        "activities": [
+          {
+            "cost": 10,
+            "time": "10:00",
+            "title": "São Jorge Castle",
+            "category": "attraction",
+            "description": "Explore the hill‑top fortress with sweeping views of the city."
+          },
+          {
+            "cost": 0,
+            "time": "15:00",
+            "title": "Walk through Alfama",
+            "category": "free",
+            "description": "Wander the labyrinthine streets, listen to street musicians and soak up the atmosphere."
+          }
+        ]
+      },
+      {
+        "date": "2027-05-17",
+        "meals": [
+          "Breakfast at hostel",
+          "Lunch in Sintra (try a queijada)",
+          "Dinner back in Lisbon at a budget-friendly restaurant"
+        ],
+        "lodging": "Budget hostel near Baixa",
+        "summary": "Day‑trip to the fairy‑tale town of Sintra.",
+        "dayNumber": 4,
+        "activities": [
+          {
+            "cost": 5,
+            "time": "08:00",
+            "title": "Train to Sintra (round‑trip)",
+            "category": "transport",
+            "description": "Regional train from Rossio station to Sintra."
+          },
+          {
+            "cost": 14,
+            "time": "10:00",
+            "title": "Pena Palace",
+            "category": "attraction",
+            "description": "Visit the colourful Romantic palace and its gardens."
+          }
+        ]
+      },
+      {
+        "date": "2027-05-18",
+        "meals": [
+          "Breakfast at hostel",
+          "Lunch at Time Out Market (various stalls)",
+          "Dinner at a casual eat‑out near the airport"
+        ],
+        "lodging": "Check out of the hostel in Baixa",
+        "summary": "Listen to the history of fado in Alfama, then visit the former factory spaces at LX Factory.",
+        "dayNumber": 5,
+        "activities": [
+          {
+            "cost": 6,
+            "time": "11:00",
+            "title": "Museu do Fado",
+            "category": "attraction",
+            "description": "Explore exhibitions on Lisbon’s fado tradition."
+          },
+          {
+            "cost": 0,
+            "time": "15:00",
+            "title": "Explore LX Factory",
+            "category": "free",
+            "description": "Explore the trendy former factory complex with street art, shops and cafés."
+          }
+        ]
+      }
+    ],
+    "partySize": 1,
+    "destination": "Lisbon, Portugal",
+    "totalBudget": 350,
+    "travelStyle": "budget",
+    "dailyBudgetPerPerson": 70
+  }
+}

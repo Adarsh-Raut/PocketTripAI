@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -27,13 +27,9 @@ export function UpgradeButton() {
   }
 
   return (
-    <Button className="w-full gap-2" disabled={loading} onClick={upgrade}>
-      {loading ? (
-        <Loader2 className="h-4 w-4 animate-spin" />
-      ) : (
-        <Sparkles className="h-4 w-4" />
-      )}
-      Upgrade to Pro
+    <Button className="h-11 w-full rounded-sm" disabled={loading} onClick={upgrade}>
+      {loading && <Loader2 aria-hidden="true" className="size-4 animate-spin" />}
+      {loading ? "Upgrading…" : "Upgrade to Pro"}
     </Button>
   );
 }

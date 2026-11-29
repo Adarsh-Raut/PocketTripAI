@@ -1,0 +1,184 @@
+{
+  "budgetAmount": 420000,
+  "currency": "JPY",
+  "itinerary": {
+    "days": 4,
+    "notes": [
+      "Allow extra travel time between neighborhoods.",
+      "Keep a little yen on hand for small purchases.",
+      "Food, lodging, and admission figures are illustrative estimates."
+    ],
+    "summary": "Four days for three travelers, with time for Shibuya and Harajuku, a day in Asakusa and Ueno, and a waterfront outing to Odaiba.",
+    "daysPlan": [
+      {
+        "date": "2027-10-08",
+        "meals": [
+          "Breakfast at hotel",
+          "Lunch at Harajuku crepe stall",
+          "Dinner at Ichiran Ramen, Shibuya"
+        ],
+        "lodging": "Mid-range hotel in Shinjuku",
+        "summary": "Arrive, settle in, and explore iconic Shibuya and Harajuku sites.",
+        "dayNumber": 1,
+        "activities": [
+          {
+            "cost": 2000,
+            "time": "08:30-09:30",
+            "title": "Keisei Skyliner to Ueno",
+            "category": "transport",
+            "description": "Fast train from Narita Airport to Ueno, convenient for reaching central Tokyo"
+          },
+          {
+            "cost": 0,
+            "time": "10:00-11:00",
+            "title": "Meiji Shrine",
+            "category": "free",
+            "description": "Shinto shrine set in a forested area, cultural landmark"
+          },
+          {
+            "cost": 3000,
+            "time": "12:00-13:30",
+            "title": "Shibuya Sky",
+            "category": "attraction",
+            "description": "Take in the city from the rooftop observation deck."
+          },
+          {
+            "cost": 0,
+            "time": "14:30-15:30",
+            "title": "Shibuya Crossing & Hachiko Statue",
+            "category": "free",
+            "description": "Experience the famous scramble crossing and meet Hachiko"
+          }
+        ]
+      },
+      {
+        "date": "2027-10-09",
+        "meals": [
+          "Breakfast at hotel",
+          "Lunch at Asakusa tempura stand",
+          "Dinner at Ueno izakaya"
+        ],
+        "lodging": "Mid-range hotel in Shinjuku",
+        "summary": "Discover historic Asakusa, visit cultural sites, and enjoy Ueno's park and zoo.",
+        "dayNumber": 2,
+        "activities": [
+          {
+            "cost": 2000,
+            "time": "08:00-08:15",
+            "title": "Tokyo Subway Day Pass",
+            "category": "transport",
+            "description": "Unlimited rides on Tokyo Metro for the day"
+          },
+          {
+            "cost": 0,
+            "time": "09:00-10:30",
+            "title": "Senso-ji Temple",
+            "category": "free",
+            "description": "Tokyo's oldest Buddhist temple, vibrant market street"
+          },
+          {
+            "cost": 600,
+            "time": "11:30-13:00",
+            "title": "Ueno Zoo",
+            "category": "attraction",
+            "description": "Visit the zoo housing pandas and many species"
+          },
+          {
+            "cost": 0,
+            "time": "13:30-15:00",
+            "title": "Ueno Park Stroll",
+            "category": "free",
+            "description": "Relax in the spacious park, view cherry trees and ponds"
+          }
+        ]
+      },
+      {
+        "date": "2027-10-10",
+        "meals": [
+          "Breakfast at hotel",
+          "Lunch at Odaiba waterfront food court",
+          "Dinner at Odaiba sushi conveyor belt restaurant"
+        ],
+        "lodging": "Mid-range hotel in Shinjuku",
+        "summary": "Enjoy futuristic Odaiba waterfront, museums, and seaside views.",
+        "dayNumber": 3,
+        "activities": [
+          {
+            "cost": 2000,
+            "time": "08:30-09:00",
+            "title": "Yurikamome Line to Odaiba",
+            "category": "transport",
+            "description": "Scenic elevated train crossing Rainbow Bridge"
+          },
+          {
+            "cost": 620,
+            "time": "09:30-11:30",
+            "title": "Miraikan – National Museum of Emerging Science and Innovation",
+            "category": "attraction",
+            "description": "Interactive science museum with robot exhibits"
+          },
+          {
+            "cost": 0,
+            "time": "12:00-13:00",
+            "title": "Odaiba Seaside Park",
+            "category": "free",
+            "description": "Walk along the beach with views of Tokyo Bay"
+          },
+          {
+            "cost": 0,
+            "time": "14:00-14:30",
+            "title": "Odaiba Statue of Liberty viewpoint",
+            "category": "free",
+            "description": "Look across the bay toward Rainbow Bridge."
+          }
+        ]
+      },
+      {
+        "date": "2027-10-11",
+        "meals": [
+          "Breakfast at hotel",
+          "Lunch at Ginza sushi bar",
+          "Early dinner near airport"
+        ],
+        "lodging": "Check out of the hotel in Shinjuku",
+        "summary": "Visit Imperial Palace gardens, shop Ginza, and depart.",
+        "dayNumber": 4,
+        "activities": [
+          {
+            "cost": 0,
+            "time": "09:30-11:00",
+            "title": "Imperial Palace East Gardens",
+            "category": "free",
+            "description": "Explore beautifully maintained gardens of the Imperial residence"
+          },
+          {
+            "cost": 1500,
+            "time": "12:00-13:00",
+            "title": "Tokyo Tea Ceremony Experience",
+            "category": "attraction",
+            "description": "Traditional tea ceremony with instruction on matcha preparation"
+          },
+          {
+            "cost": 0,
+            "time": "14:00-15:00",
+            "title": "Ginza Six Rooftop Garden",
+            "category": "free",
+            "description": "Relax with views of upscale Ginza district"
+          },
+          {
+            "cost": 1500,
+            "time": "16:00-17:30",
+            "title": "Airport transfer",
+            "category": "transport",
+            "description": "Allow time to collect bags and transfer to the airport."
+          }
+        ]
+      }
+    ],
+    "partySize": 3,
+    "destination": "Tokyo, Japan",
+    "totalBudget": 140000,
+    "travelStyle": "standard",
+    "dailyBudgetPerPerson": 35000
+  }
+}

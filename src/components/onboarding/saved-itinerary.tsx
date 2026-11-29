@@ -22,7 +22,7 @@ export function SavedItinerary({
   budget: ComputeBudgetResult;
   hardBudgetPerPerson: number | null;
   isPro: boolean;
-  trip: { destination: string; startDate: string; endDate: string; partySize: number };
+  trip: { destination: string; startDate: string; endDate: string; partySize: number; currency: string };
 }) {
   const [itinerary, setItinerary] = useState(initialItinerary);
   const [savedItinerary, setSavedItinerary] = useState(initialItinerary);
@@ -59,15 +59,15 @@ export function SavedItinerary({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-secondary px-4 py-3">
         <p className="text-sm text-muted-foreground">
           {editing
             ? "Reorder, edit or add activities — changes recalculate your budget live."
             : "Make adjustments to your plan."}
         </p>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {status === "saved" && (
-            <span className="inline-flex items-center gap-1 text-sm text-emerald-600 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 text-sm text-primary">
               <Check className="h-4 w-4" /> Saved
             </span>
           )}
@@ -81,7 +81,7 @@ export function SavedItinerary({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
+                className="h-11"
                 disabled={saving}
                 onClick={() => {
                   setItinerary(savedItinerary);
@@ -93,10 +93,9 @@ export function SavedItinerary({
               </Button>
               <Button
                 type="button"
-                size="sm"
+                className="h-11"
                 disabled={saving || !dirty}
                 onClick={save}
-                className="gap-2"
               >
                 {saving ? (
                   <RefreshCw className="h-4 w-4 animate-spin" />
@@ -111,7 +110,7 @@ export function SavedItinerary({
               type="button"
               variant="outline"
               size="sm"
-              className="gap-2"
+              className="h-11 gap-2"
               onClick={() => {
                 setEditing(true);
                 setStatus("idle");
@@ -126,6 +125,7 @@ export function SavedItinerary({
       <ItineraryView
         itinerary={itinerary}
         budget={budget}
+        fallbackCurrency={trip.currency}
         editable={editing}
         onEdit={editing ? setItinerary : undefined}
         hardBudgetPerPerson={hardBudgetPerPerson}
@@ -139,6 +139,7 @@ export function SavedItinerary({
           startDate: trip.startDate,
           endDate: trip.endDate,
           partySize: trip.partySize,
+          currency: trip.currency,
         }}
       />
     </div>

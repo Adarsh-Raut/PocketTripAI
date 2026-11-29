@@ -4,16 +4,12 @@ import { useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
-  BadgeCheck,
   BedDouble,
-  MapPin,
   Pencil,
-  Plane,
   Plus,
   Sparkles,
   Trash2,
   Utensils,
-  Wallet,
 } from "lucide-react";
 import type {
   Itinerary,
@@ -22,14 +18,15 @@ import type {
 import type { ComputeBudgetResult } from "@/lib/budget/engine";
 import { checkBudgetFit, type BudgetFitResult } from "@/lib/trip/budget-fit";
 import { BudgetDashboard } from "./budget-dashboard";
+import { LogoMark } from "@/components/layout/logo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const categoryColor: Record<string, string> = {
   attraction: "bg-forest/10 text-forest dark:bg-sage/10 dark:text-sage",
-  food: "bg-terracotta/10 text-terracotta",
-  transport: "bg-olive/15 text-olive dark:bg-olive/20 dark:text-olive",
+  food: "bg-destructive/10 text-destructive",
+  transport: "bg-muted text-muted-foreground",
   free: "bg-sage/20 text-forest dark:bg-sage/15 dark:text-sage",
 };
 
@@ -52,6 +49,7 @@ function nextDate(date: string): string {
 export function ItineraryView({
   itinerary,
   budget,
+  fallbackCurrency = "USD",
   editable = false,
   onEdit,
   fit,
@@ -59,12 +57,13 @@ export function ItineraryView({
 }: {
   itinerary: Itinerary;
   budget: ComputeBudgetResult;
+  fallbackCurrency?: string;
   editable?: boolean;
   onEdit?: (next: Itinerary) => void;
   fit?: BudgetFitResult | null;
   hardBudgetPerPerson?: number | null;
 }) {
-  const currency: string = budget.ok ? budget.currency : "USD";
+  const currency = budget.ok ? budget.currency : fallbackCurrency;
   const totalCost = itinerary.daysPlan.reduce(
     (sum, day) =>
       sum +
@@ -182,17 +181,15 @@ export function ItineraryView({
   };
 
   const inputClass =
-    "w-full rounded-xl border bg-background px-3 py-2 text-sm outline-none transition focus:border-primary";
+    "w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none transition focus:border-primary";
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-      <div className="rounded-3xl border bg-card p-8 shadow-sm">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
+      <div className="rounded-md border bg-card p-4 sm:p-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
-            <MapPin className="h-5 w-5 text-primary" />
-          </div>
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">
+          <LogoMark className="size-10" />
+          <div className="min-w-0">
+            <h2 className="text-2xl font-normal tracking-tight wrap-break-word">
               {itinerary.destination}
             </h2>
             <p className="text-sm text-muted-foreground">
@@ -204,71 +201,50 @@ export function ItineraryView({
         </div>
         <p className="mt-4 text-muted-foreground">{itinerary.summary}</p>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Card className="rounded-2xl">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Wallet className="h-4 w-4" />
-                Daily budget
-              </div>
-              <p className="mt-1 text-xl font-semibold">
-                {money(itinerary.dailyBudgetPerPerson, currency)}
+        <dl className="mt-5 grid gap-4 border-t pt-4 sm:grid-cols-3">
+          <div>
+            <dt className="text-sm text-muted-foreground">Daily budget per person</dt>
+            <dd className="mt-1 font-heading text-2xl tabular-nums">
+              {money(itinerary.dailyBudgetPerPerson, currency)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted-foreground">Itemized activities per person</dt>
+            <dd className="mt-1 font-heading text-2xl tabular-nums">
+              {money(totalCost, currency)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted-foreground">Group cost model estimate</dt>
+            <dd className="mt-1 font-heading text-2xl tabular-nums">
+              {budgetTotal === undefined ? "—" : money(budgetTotal, currency)}
+            </dd>
+            {bufferAmount !== undefined && (
+              <p className="text-sm text-muted-foreground">
+                Includes {money(bufferAmount, currency)} buffer
               </p>
-              <p className="text-xs text-muted-foreground">per person / day</p>
-            </CardContent>
-          </Card>
-          <Card className="rounded-2xl">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Plane className="h-4 w-4" />
-                Est. activities spend
-              </div>
-              <p className="mt-1 text-xl font-semibold">
-                {money(totalCost, currency)}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                activities only (excl. lodging)
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="rounded-2xl">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                {liveFit?.fits ? (
-                  <BadgeCheck className="h-4 w-4 text-emerald-500" />
-                ) : (
-                  <Wallet className="h-4 w-4" />
-                )}
-                Estimated total
-              </div>
-              <p className="mt-1 text-xl font-semibold">
-                {budgetTotal ? money(budgetTotal, currency) : "—"}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                incl. {bufferAmount ? money(bufferAmount, currency) : ""}{" "}
-                buffer
-              </p>
-            </CardContent>
-          </Card>
-        </div>
+            )}
+          </div>
+        </dl>
       </div>
 
       <BudgetDashboard
         itinerary={itinerary}
         budget={budget}
+        currency={currency}
         fit={liveFit}
         hardBudgetPerPerson={hardBudgetPerPerson}
       />
 
-      <div className="flex flex-col gap-6">
+      <div id="trip-itinerary" className="flex scroll-mt-20 flex-col gap-6">
         {itinerary.daysPlan.map((day, dayIndex) => {
           const dayCost = day.activities.reduce(
             (sum, act) => sum + act.cost,
             0
           );
           return (
-            <Card key={day.dayNumber} className="overflow-hidden rounded-3xl">
-              <CardHeader className="border-b bg-muted/30">
+            <Card key={day.dayNumber} className="gap-0 border pt-0 ring-0">
+              <CardHeader className="rounded-t-md border-b bg-secondary py-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <CardTitle className="flex items-center gap-2 text-base">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
@@ -276,7 +252,7 @@ export function ItineraryView({
                     </span>
                     Day {day.dayNumber} — {day.date}
                   </CardTitle>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">
                       {money(dayCost, currency)} activities
                     </Badge>
@@ -286,7 +262,7 @@ export function ItineraryView({
                           type="button"
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7"
+                          className="size-10"
                           disabled={dayIndex === 0}
                           onClick={() => moveDay(dayIndex, -1)}
                           aria-label={`Move day ${day.dayNumber} up`}
@@ -297,7 +273,7 @@ export function ItineraryView({
                           type="button"
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7"
+                          className="size-10"
                           disabled={dayIndex === itinerary.daysPlan.length - 1}
                           onClick={() => moveDay(dayIndex, 1)}
                           aria-label={`Move day ${day.dayNumber} down`}
@@ -308,7 +284,7 @@ export function ItineraryView({
                           type="button"
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7 text-destructive"
+                          className="size-10 text-destructive"
                           disabled={itinerary.daysPlan.length <= 1}
                           onClick={() => deleteDay(dayIndex)}
                           aria-label={`Delete day ${day.dayNumber}`}
@@ -323,7 +299,7 @@ export function ItineraryView({
                   {day.summary}
                 </p>
               </CardHeader>
-              <CardContent className="p-5">
+              <CardContent className="p-4 sm:p-5">
                 <div className="flex flex-col gap-2 text-sm">
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <BedDouble className="h-4 w-4" />
@@ -341,7 +317,7 @@ export function ItineraryView({
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-col gap-3">
+                <div className="mt-4 flex flex-col gap-2">
                   {day.activities.map((activity, actIndex) => {
                     const isEditing =
                       editTarget?.day === dayIndex &&
@@ -350,7 +326,7 @@ export function ItineraryView({
                       return (
                         <div
                           key={`${activity.time}-${actIndex}`}
-                          className="rounded-xl border p-3"
+                          className="rounded-md border p-3"
                         >
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <label className="flex flex-col gap-1 text-xs text-muted-foreground">
@@ -452,14 +428,14 @@ export function ItineraryView({
                     return (
                       <div
                         key={`${activity.time}-${actIndex}`}
-                        className="flex gap-3 rounded-xl border p-3"
+                        className="grid min-w-0 grid-cols-[3.5rem_minmax(0,1fr)_auto] gap-2 border-b py-3 last:border-b-0 sm:gap-3"
                       >
-                        <div className="flex w-12 shrink-0 justify-center pt-0.5">
-                          <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs">
+                        <div className="pt-0.5">
+                          <span className="block wrap-break-word text-xs text-muted-foreground tabular-nums">
                             {activity.time}
                           </span>
                         </div>
-                        <div className="flex-1">
+                        <div className="min-w-0 wrap-break-word">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-medium">{activity.title}</span>
                             <Badge
@@ -475,21 +451,21 @@ export function ItineraryView({
                             {activity.description}
                           </p>
                         </div>
-                        <div className="flex shrink-0 flex-col items-end gap-1.5">
-                          <span className="text-sm font-semibold">
+                        <div className="contents sm:flex sm:flex-col sm:items-end">
+                          <span className="col-start-3 row-start-1 whitespace-nowrap text-sm font-semibold tabular-nums">
                             {activity.cost === 0 ? (
-                              <span className="text-emerald-500">Free</span>
+                              <span className="text-primary">Free</span>
                             ) : (
                               money(activity.cost, currency)
                             )}
                           </span>
                           {editable && (
-                            <div className="flex items-center gap-0.5">
+                            <div className="col-span-3 flex flex-wrap justify-end gap-0.5">
                               <Button
                                 type="button"
                                 variant="ghost"
                                 size="icon"
-                                className="h-6 w-6"
+                                className="size-9"
                                 disabled={actIndex === 0}
                                 onClick={() =>
                                   moveActivity(dayIndex, actIndex, -1)
@@ -502,7 +478,7 @@ export function ItineraryView({
                                 type="button"
                                 variant="ghost"
                                 size="icon"
-                                className="h-6 w-6"
+                                className="size-9"
                                 disabled={
                                   actIndex === day.activities.length - 1
                                 }
@@ -517,7 +493,7 @@ export function ItineraryView({
                                 type="button"
                                 variant="ghost"
                                 size="icon"
-                                className="h-6 w-6"
+                                className="size-9"
                                 onClick={() => openEdit(dayIndex, actIndex)}
                                 aria-label="Edit activity"
                               >
@@ -527,7 +503,7 @@ export function ItineraryView({
                                 type="button"
                                 variant="ghost"
                                 size="icon"
-                                className="h-6 w-6 text-destructive"
+                                className="size-9 text-destructive"
                                 onClick={() =>
                                   deleteActivity(dayIndex, actIndex)
                                 }
@@ -543,7 +519,7 @@ export function ItineraryView({
                   })}
 
                   {editable && addTarget === dayIndex && addDraft && (
-                    <div className="rounded-xl border border-dashed p-3">
+                    <div className="rounded-md border border-dashed p-3">
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <label className="flex flex-col gap-1 text-xs text-muted-foreground">
                           Title
@@ -673,7 +649,7 @@ export function ItineraryView({
       )}
 
       {itinerary.notes.length > 0 && (
-        <Card className="rounded-3xl">
+        <Card className="border ring-0">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <Sparkles className="h-4 w-4 text-primary" />

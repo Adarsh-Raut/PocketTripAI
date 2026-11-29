@@ -1,11 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3e5f4e"/>
-      <stop offset="1" stop-color="#1f3a2e"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <circle cx="32" cy="32" r="15" fill="none" stroke="#faf9f6" stroke-width="3"/>
-  <polygon points="32,22 34.5,29.5 42,32 34.5,34.5 32,42 29.5,34.5 22,32 29.5,29.5" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" color="#52765d">
+  <path id="pin-outline" fill="currentColor" fill-rule="evenodd" d="
+    M12 2.25
+    C7.25 2.25 3.5 5.91 3.5 10.55
+    C3.5 13.15 4.74 15.30 6.32 16.96
+    L10.72 21.58
+    C11.42 22.315 12.58 22.315 13.28 21.58
+    L17.68 16.96
+    C19.26 15.30 20.5 13.15 20.5 10.55
+    C20.5 5.91 16.75 2.25 12 2.25Z
+    M12 4.25
+    C8.36 4.25 5.5 7.01 5.5 10.55
+    C5.5 12.54 6.37 14.21 7.77 15.68
+    L11.84 19.95
+    Q12 20.12 12.16 19.95
+    L16.23 15.68
+    C17.63 14.21 18.5 12.54 18.5 10.55
+    C18.5 7.01 15.64 4.25 12 4.25Z
+  "/>
 </svg>

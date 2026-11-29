@@ -89,9 +89,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   }
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-full border ring-0 [--card-spacing:--spacing(5)] sm:[--card-spacing:--spacing(6)]">
       <CardHeader>
-        <CardTitle>{isLogin ? "Sign in" : "Create your account"}</CardTitle>
+        <CardTitle className="text-2xl font-normal">{isLogin ? "Sign in" : "Create your account"}</CardTitle>
         <CardDescription>
           {isLogin
             ? "Sign in to save and manage your trips."
@@ -102,7 +102,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <Button
           type="button"
           variant="outline"
-          className="w-full"
+          className="h-11 w-full"
           disabled={loading || googleLoading}
           onClick={() => void handleGoogle()}
         >
@@ -125,6 +125,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
             <Input
+              className="h-11"
               id="email"
               type="email"
               required
@@ -136,6 +137,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <div className="space-y-1.5">
             <Label htmlFor="password">Password</Label>
             <Input
+              className="h-11"
               id="password"
               type="password"
               required
@@ -153,7 +155,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
           <Button
             type="submit"
-            className="w-full"
+            className="h-11 w-full"
             disabled={loading || googleLoading}
           >
             {loading
@@ -170,7 +172,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           process.env.NEXT_PUBLIC_DEV_LOGIN === "1" && (
             <a
               href="/api/dev-login?email=demo@example.com&next=/trips"
-              className={cn(buttonVariants({ variant: "secondary" }), "w-full")}
+              className={cn(buttonVariants({ variant: "secondary" }), "h-11 w-full")}
             >
               Dev login (local only)
             </a>

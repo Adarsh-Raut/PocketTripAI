@@ -40,7 +40,7 @@ export function ExportButtons({
         type="button"
         variant="outline"
         size="sm"
-        className="gap-2 print:hidden"
+        className="h-11 gap-2 print:hidden"
         onClick={downloadMarkdown}
       >
         <FileDown className="h-4 w-4" />
@@ -51,7 +51,7 @@ export function ExportButtons({
           type="button"
           variant="outline"
           size="sm"
-          className="gap-2 print:hidden"
+          className="h-11 gap-2 print:hidden"
           onClick={exportPdf}
         >
           <Printer className="h-4 w-4" />

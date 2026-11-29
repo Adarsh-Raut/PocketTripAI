@@ -12,11 +12,11 @@ export function PrintableItinerary({
   budget: ComputeBudgetResult;
   meta: ExportMeta;
 }) {
-  const currency = budget.ok ? budget.currency : "USD";
+  const currency = budget.ok ? budget.currency : meta.currency ?? "USD";
   const total = budget.ok ? budget.total : itineraryTotalCost(itinerary);
 
   return (
-    <div className="mx-auto w-full max-w-3xl bg-white p-8 text-slate-900 print:p-0">
+    <div className="mx-auto w-full max-w-3xl bg-white p-8 text-ink print:p-0">
       <h1 className="text-3xl font-bold tracking-tight">
         {itinerary.destination} — Trip Itinerary
       </h1>
@@ -43,7 +43,9 @@ export function PrintableItinerary({
                 </tr>
               ))}
             <tr className="font-semibold">
-              <td className="py-1.5">Estimated total</td>
+              <td className="py-1.5">
+                {budget.ok ? "Group cost model estimate" : "Itemized activities per person"}
+              </td>
               <td className="py-1.5 text-right">
                 {money(total, currency)}
                 {budget.ok && budget.buffer ? ` (incl. ${money(budget.buffer, currency)} buffer)` : ""}

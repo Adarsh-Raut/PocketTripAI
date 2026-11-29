@@ -58,30 +58,30 @@
 }
 
 :root {
-  --background: #faf9f6;
+  --background: #f8f4e9;
   --foreground: #1f2a24;
-  --card: #ffffff;
+  --card: #fffdf7;
   --card-foreground: #1f2a24;
-  --popover: #ffffff;
+  --popover: #fffdf7;
   --popover-foreground: #1f2a24;
   --primary: #2c4a3b;
   --primary-foreground: #f7f5ef;
-  --secondary: #e9eee5;
+  --secondary: #e5ebdd;
   --secondary-foreground: #2c4a3b;
-  --muted: #f1eee7;
-  --muted-foreground: #6b746e;
-  --accent: #e9eee5;
+  --muted: #eee9dc;
+  --muted-foreground: #545e55;
+  --accent: #e5ebdd;
   --accent-foreground: #2c4a3b;
-  --destructive: #b85c3f;
-  --border: #e7e1d7;
-  --input: #e7e1d7;
-  --ring: #8fa893;
+  --destructive: #a4452e;
+  --border: #dad4c6;
+  --input: #b9b6aa;
+  --ring: #56735e;
   --chart-1: #2c4a3b;
   --chart-2: #7a8b5b;
   --chart-3: #b85c3f;
   --chart-4: #c99b3f;
   --chart-5: #a8bfaa;
-  --radius: 0.625rem;
+  --radius: 0.375rem;
   --sidebar: #f1eee7;
   --sidebar-foreground: #1f2a24;
   --sidebar-primary: #2c4a3b;
@@ -93,24 +93,24 @@
 }
 
 .dark {
-  --background: #0f1713;
+  --background: #151c17;
   --foreground: #edeae2;
-  --card: #16211b;
+  --card: #1d2720;
   --card-foreground: #edeae2;
-  --popover: #16211b;
+  --popover: #1d2720;
   --popover-foreground: #edeae2;
   --primary: #a9c2ae;
   --primary-foreground: #101714;
-  --secondary: #22312a;
+  --secondary: #28362c;
   --secondary-foreground: #edeae2;
   --muted: #1c2a23;
-  --muted-foreground: #98a59c;
-  --accent: #22312a;
+  --muted-foreground: #b5c1b7;
+  --accent: #28362c;
   --accent-foreground: #edeae2;
   --destructive: #d4926f;
-  --border: #29392f;
-  --input: #29392f;
-  --ring: #5f7a66;
+  --border: #3b4a3f;
+  --input: #57665b;
+  --ring: #9bb9a2;
   --chart-1: #a9c2ae;
   --chart-2: #7a8b5b;
   --chart-3: #d4926f;
@@ -147,6 +147,20 @@
   }
   .dark ::selection {
     @apply bg-sage text-ink;
+  }
+}
+
+@layer components {
+  .page-frame {
+    @apply mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-6 sm:py-14;
+  }
+
+  .page-title {
+    @apply text-balance font-heading text-[clamp(2.5rem,5vw,4rem)] leading-[1.02] font-normal tracking-[-0.045em];
+  }
+
+  .page-lead {
+    @apply mt-3 max-w-[52ch] leading-relaxed text-muted-foreground;
   }
 }
 

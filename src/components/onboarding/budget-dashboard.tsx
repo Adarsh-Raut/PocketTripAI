@@ -8,8 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const categoryColor: Record<string, string> = {
   attraction: "bg-forest/10 text-forest dark:bg-sage/10 dark:text-sage",
-  food: "bg-terracotta/10 text-terracotta",
-  transport: "bg-olive/15 text-olive dark:bg-olive/20 dark:text-olive",
+  food: "bg-destructive/10 text-destructive",
+  transport: "bg-muted text-muted-foreground",
   free: "bg-sage/20 text-forest dark:bg-sage/15 dark:text-sage",
 };
 
@@ -31,15 +31,16 @@ function money(value: number, currency: string) {
 export function BudgetDashboard({
   itinerary,
   budget,
+  currency,
   fit,
   hardBudgetPerPerson,
 }: {
   itinerary: Itinerary;
   budget: ComputeBudgetResult;
+  currency: string;
   fit?: BudgetFitResult | null;
   hardBudgetPerPerson?: number | null;
 }) {
-  const currency: string = budget.ok ? budget.currency : "USD";
   const activitiesSpend = itineraryTotalCost(itinerary);
 
   const perDay = itinerary.daysPlan.map((day) => ({
@@ -63,56 +64,54 @@ export function BudgetDashboard({
     : null;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div id="trip-budget" className="flex scroll-mt-20 flex-col gap-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card className="rounded-2xl">
+        <Card className="border bg-secondary ring-0">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Wallet className="h-4 w-4" />
-              Est. total / person
+              Estimated total per person
             </div>
-            <p className="mt-1 text-xl font-semibold">
-              {budget.ok ? money(budget.perPersonTotal, currency) : money(fit?.totalBudget ?? activitiesSpend, currency)}
+            <p className="mt-1 font-heading text-2xl tabular-nums">
+              {money(budget.ok ? budget.perPersonTotal : itinerary.totalBudget, currency)}
             </p>
             <p className="text-xs text-muted-foreground">
-              {budget.ok ? `${budget.days} days incl. buffer` : "estimate"}
+              {budget.ok ? `${budget.days} days · cost model includes buffer` : "Itinerary estimate"}
             </p>
           </CardContent>
         </Card>
-        <Card className="rounded-2xl">
+        <Card className="border ring-0">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Layers className="h-4 w-4" />
-              Activities spend
+              Itemized activities
             </div>
-            <p className="mt-1 text-xl font-semibold">
+            <p className="mt-1 font-heading text-2xl tabular-nums">
               {money(activitiesSpend, currency)}
             </p>
             <p className="text-xs text-muted-foreground">
-              {enforced && hardBudgetPerPerson != null
-                ? `${money(Math.max(0, activitiesSpend - hardBudgetPerPerson), currency)} over hard budget`
-                : "itemized activities only"}
+              Excludes lodging
             </p>
           </CardContent>
         </Card>
-        <Card className="rounded-2xl">
+        <Card className="border ring-0">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               {enforced && fit?.fits ? (
-                <BadgeCheck className="h-4 w-4 text-emerald-500" />
+                <BadgeCheck className="size-4 text-primary" />
               ) : (
                 <CalendarDays className="h-4 w-4" />
               )}
-              Hard budget
+              Budget limit per person
             </div>
-            <p className="mt-1 text-xl font-semibold">
+            <p className="mt-1 font-heading text-2xl tabular-nums">
               {enforced && hardBudgetPerPerson != null
                 ? money(hardBudgetPerPerson, currency)
                 : "—"}
             </p>
             <p className="text-xs text-muted-foreground">
               {enforced && remaining != null
-                ? `${money(remaining, currency)} unallocated`
+                ? `${money(remaining, currency)} left after itemized activities`
                 : enforced && !fit?.fits
                   ? "plan exceeds budget"
                   : "per person"}
@@ -121,7 +120,7 @@ export function BudgetDashboard({
         </Card>
       </div>
 
-      <Card className="rounded-2xl">
+      <Card className="border ring-0">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <BarChart3 className="h-4 w-4 text-primary" />
@@ -131,10 +130,10 @@ export function BudgetDashboard({
         <CardContent className="flex flex-col gap-3">
           {perDay.map((day) => (
             <div key={day.dayNumber} className="flex items-center gap-3 text-sm">
-              <span className="w-8 shrink-0 text-muted-foreground">Day {day.dayNumber}</span>
+              <span className="w-12 shrink-0 text-muted-foreground">Day {day.dayNumber}</span>
               <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-forest to-sage dark:from-sage dark:to-ochre"
+                  className="h-full rounded-full bg-primary"
                   style={{ width: `${Math.round((day.cost / maxDayCost) * 100)}%` }}
                 />
               </div>
@@ -146,7 +145,7 @@ export function BudgetDashboard({
         </CardContent>
       </Card>
 
-      <Card className="rounded-2xl">
+      <Card className="border ring-0">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Layers className="h-4 w-4 text-primary" />
